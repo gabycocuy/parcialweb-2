@@ -13,18 +13,36 @@ interface ContextType {
 	reservations: Reservation[];
 	filters: Filters;
 	setFilters: (f:Filters) => void;
-	canceled: boolean[];
-	togglecancel: (id : number) => void;
-	changeSatus : (id: number,status : Reservation["status"]) => void;
+	changeavailable : (id: number,available : Reservation["available"]) => void;
 }
 
-export type AppContextValue = {
+const ReservationContext = createContext< ContextType | undefined>(undefined);
+
+export const ReservationProvider =({children}: {children: ReactNode})=> {
+	const [reservations,setReservations] = useState <Reservation[]>(initialReservations);
+	const [filters,setFilters] = useState <Filters>({
+		type: "",
+		available:"",
+
+	});
+     
+	const changeavailable =( id: number, newStatus: Reservation["status"]) => {
+		setReservations(prev => 
+			prev.map (id.id === id ? {...i,status : newStatus }:i));
+	};
+
+};
+	
+	
+	export type AppContextValue = {
 	message: string;
 	setMessage: (value: string) => void;
 	resetMessage: () => void;
 };
 
 export const AppContext = createContext<AppContextValue | undefined>(undefined);
+
+
 
 const defaultMessage = 'Context API ready';
 
@@ -37,5 +55,5 @@ export function AppContextProvider({ children }: PropsWithChildren) {
 		resetMessage: () => setMessage(defaultMessage),
 	};
 
-	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+	return <AppContext.Provider value={{Reservations,filters,setFilters,changeStatus}}>{children}</AppContext.Provider>;
 }
